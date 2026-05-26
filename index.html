@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BieberOS Premium Studio v3.7 🪐</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at center, #f1f5f9 0%, #cbd5e1 100%);
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+        body.dark-mode {
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+        }
+        .font-pop {
+            font-family: 'Fredoka One', cursive;
+        }
+        .font-mono-os {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .neon-title {
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.6), 0 0 20px rgba(219, 39, 119, 0.4);
+            animation: floatText 4s ease-in-out infinite;
+        }
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .desktop-bg {
+            background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 40%, #f0fdfa 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 20s ease infinite;
+            transition: background 0.5s ease;
+        }
+        .dark-mode .desktop-bg {
+            background: linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #022c22 100%);
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-window {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 50px rgba(148, 163, 184, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            transition: background 0.3s, border 0.3s;
+        }
+        .dark-mode .glass-window {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .monitor-body {
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+            border: 14px solid #cbd5e1;
+            box-shadow: 0 60px 120px -30px rgba(100, 116, 139, 0.4), inset 0 4px 8px rgba(255, 255, 255, 0.9), inset 0 -6px 15px rgba(148, 163, 184, 0.3);
+            transition: border 0.5s, background 0.5s;
+        }
+        .dark-mode .monitor-body {
+            background: linear-gradient(145deg, #334155, #1e293b);
+            border: 14px solid #475569;
+        }
+        .crt-glass {
+            box-shadow: inset 0 0 40px rgba(148, 163, 184, 0.15);
+        }
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.02); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.3); border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(168, 85, 247, 0.6); }
+
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10%, 30%, 50%, 70%, 90% { transform: translate(-4px, 2px) rotate(-0.5deg); }
+            20%, 40%, 60%, 80% { transform: translate(4px, -2px) rotate(0.5deg); }
+        }
+        .angry-shake {
+            animation: shake 0.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="w-screen min-h-screen flex flex-col items-center justify-start pb-12 select-none">
+
+    <header class="w-full min-h-[30vh] flex flex-col items-center justify-center text-center px-4 pt-12 relative z-20">
+        <div class="neon-title bg-gradient-to-r from-purple-600 via-pink-500 to-teal-500 bg-clip-text text-transparent pb-2">
+            <h1 class="font-pop text-5xl md:text-8xl tracking-wider uppercase">Parody Bieber</h1>
+            <p class="font-mono-os text-xs md:text-sm text-purple-700/70 dark:text-purple-400/80 font-bold tracking-[0.3em] uppercase mt-2">Executive Cloud Studio v3.7</p>
+        </div>
+        <a href="#studio-hardware" class="mt-6 bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-purple-600 dark:text-purple-400 font-bold px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all flex items-center gap-2 text-xs uppercase tracking-widest animate-bounce">
+            <span>Ir para o Computador</span> <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+    </header>
+
+    <main id="studio-hardware" class="w-full flex flex-col items-center justify-center px-2 md:px-4 scroll-mt-6">
+        
+        <div id="monitorContainer" class="monitor-body w-full max-w-6xl rounded-[40px] p-4 md:p-6 relative flex flex-col items-center z-10 transition-all duration-300">
+            
+            <div id="pcScreen" class="crt-glass w-full h-[720px] md:h-[780px] bg-white rounded-2xl relative overflow-hidden desktop-bg flex flex-col justify-between">
+                
+                <div class="flex-1 w-full relative p-5 flex flex-col md:flex-row gap-5 items-start overflow-hidden">
+                    
+                    <div class="flex md:flex-col gap-3 z-10 w-full md:w-auto justify-center md:justify-start">
+                        <div onclick="openWindow('win-generator')" class="w-20 flex flex-col items-center justify-center p-2 rounded-2xl hover:bg-white/40 dark:hover:bg-slate-800/40 hover:shadow-sm border border-transparent hover:border-white/50 cursor-pointer group transition-all duration-300">
+                            <div class="w-11 h-11 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-purple-500/20 transform group-hover:scale-105 transition-all">
+                                <i data-lucide="sliders" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[10px] text-slate-700 dark:text-slate-300 text-center mt-1.5 font-bold tracking-wide">Mixer Pro</span>
+                        </div>
+
+                        <div onclick="openWindow('win-player')" class="w-20 flex flex-col items-center justify-center p-2 rounded-2xl hover:bg-white/40 dark:hover:bg-slate-800/40 hover:shadow-sm border border-transparent hover:border-white/50 cursor-pointer group transition-all duration-300">
+                            <div class="w-11 h-11 bg-gradient-to-br from-pink-400 to-rose-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-pink-500/20 transform group-hover:scale-105 transition-all">
+                                <i data-lucide="radio" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[10px] text-slate-700 dark:text-slate-300 text-center mt-1.5 font-bold tracking-wide">Player</span>
+                        </div>
+
+                        <div onclick="openWindow('win-fx')" class="w-20 flex flex-col items-center justify-center p-2 rounded-2xl hover:bg-white/40 dark:hover:bg-slate-800/40 hover:shadow-sm border border-transparent hover:border-white/50 cursor-pointer group transition-all duration-300">
+                            <div class="w-11 h-11 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-teal-500/20 transform group-hover:scale-105 transition-all">
+                                <i data-lucide="music" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[10px] text-slate-700 dark:text-slate-300 text-center mt-1.5 font-bold tracking-wide">Sound FX</span>
+                        </div>
+
+                        <div onclick="openWindow('win-gallery')" class="w-20 flex flex-col items-center justify-center p-2 rounded-2xl hover:bg-white/40 dark:hover:bg-slate-800/40 hover:shadow-sm border border-transparent hover:border-white/50 cursor-pointer group transition-all duration-300">
+                            <div class="w-11 h-11 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-amber-500/20 transform group-hover:scale-105 transition-all">
+                                <i data-lucide="image" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[10px] text-slate-700 dark:text-slate-300 text-center mt-1.5 font-bold tracking-wide">BieberPics</span>
+                        </div>
+                    </div>
+
+                    <div id="win-generator" class="glass-window hidden absolute md:relative top-0 left-0 w-full md:flex-1 h-full rounded-2xl z-20 flex flex-col text-slate-800 dark:text-slate-100 shadow-xl overflow-hidden border border-white">
+                        <div class="h-10 bg-white/60 dark:bg-slate-900/60 border-b border-slate-200/60 dark:border-slate-800/60 px-4 flex items-center justify-between cursor-move text-xs font-bold tracking-wider">
+                            <div class="flex items-center gap-2 text-purple-700 dark:text-purple-400">
+                                <span class="w-3 h-3 rounded-full bg-purple-500 inline-block"></span>
+                                <span>BIEBER STUDIO ULTIMATE X3</span>
+                            </div>
+                            <button onclick="closeWindow('win-generator')" class="w-5 h-5 rounded-full bg-slate-300/60 dark:bg-slate-700/60 hover:bg-rose-500 hover:text-white flex items-center justify-center text-[10px] font-bold transition">✕</button>
+                        </div>
+
+                        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+                            <form id="parodiaForm" novalidate class="w-full md:w-[260px] p-4 space-y-3 bg-white/30 dark:bg-slate-900/30 border-r border-slate-200/50 dark:border-slate-800/50 overflow-y-auto custom-scroll text-[11px]">
+                                <h4 class="font-bold text-purple-900 dark:text-purple-400 uppercase tracking-widest text-[9px] border-b border-purple-200/60 dark:border-purple-800/60 pb-1 mb-2">Painel de Composição</h4>
+                                <div>
+                                    <label class="block text-slate-600 dark:text-slate-400 font-bold mb-1">Qual o Tema da Paródia?</label>
+                                    <input type="text" id="tema_abordado" onfocus="speakField('tema')" placeholder="Ex: Café frio na TI" 
+                                        class="w-full px-3 py-2 bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100 placeholder-slate-400 text-xs focus:outline-none focus:border-purple-500 transition-all">
+                                </div>
+                                <div class="space-y-2">
+                                    <div>
+                                        <label class="block text-slate-600 dark:text-slate-400 mb-0.5 font-bold">Música Original</label>
+                                        <input type="text" id="titulo_musica" onfocus="speakField('musica')" placeholder="Baby" class="w-full px-3 py-2 bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-purple-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-slate-600 dark:text-slate-400 mb-0.5 font-bold">Cantor / Banda</label>
+                                        <input type="text" id="cantor_musica" onfocus="speakField('cantor')" placeholder="Justin Bieber" class="w-full px-3 py-2 bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-purple-500">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-slate-600 dark:text-slate-400 mb-1 font-bold">Vibe Lírica</label>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="modo" value="descontraido" checked class="sr-only peer">
+                                            <div class="bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 py-2 text-center rounded-xl font-bold text-slate-600 dark:text-slate-400 peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-600 shadow-sm transition-all">😂 Zoeira</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="modo" value="serio" class="sr-only peer">
+                                            <div class="bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 py-2 text-center rounded-xl font-bold text-slate-600 dark:text-slate-400 peer-checked:bg-pink-600 peer-checked:text-white peer-checked:border-pink-600 shadow-sm transition-all">❤️ Sério</div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="submit" id="btnGerar" class="w-full font-pop bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white py-3.5 rounded-xl font-bold tracking-wider hover:opacity-95 shadow-md active:scale-[0.98] transition-all pt-4 flex items-center justify-center gap-2">
+                                    <i data-lucide="cloud-lightning" class="w-4 h-4"></i> INJETAR EM NUVEM
+                                </button>
+                            </form>
+
+                            <div class="flex-1 bg-white/70 dark:bg-slate-900/40 p-5 flex flex-col justify-between overflow-hidden relative">
+                                <div id="displayArea" class="h-full flex flex-col overflow-hidden">
+                                    
+                                    <div id="genPlaceholder" class="my-auto text-center space-y-3 text-slate-400 p-6 flex flex-col items-center">
+                                        <div class="p-4 bg-purple-100 dark:bg-purple-950/50 rounded-full text-purple-600 dark:text-purple-400 mb-2">
+                                            <i data-lucide="mic-2" class="w-9 h-9 animate-bounce"></i>
+                                        </div>
+                                        <p class="text-xs font-semibold max-w-sm mx-auto">Pronto para a produção. Insira as variáveis na mesa lateral e aguarde a sintetização da letra.</p>
+                                    </div>
+
+                                    <div id="genLoader" class="hidden my-auto text-center space-y-4">
+                                        <div class="animate-spin inline-block w-10 h-10 border-4 border-purple-600 border-t-transparent rounded-full"></div>
+                                        <p class="text-xs font-pop text-purple-600 dark:text-purple-400 tracking-widest animate-pulse">SINTONIZANDO VERCEL TERMINAL CLOUD...</p>
+                                    </div>
+                                    
+                                    <div id="genResult" class="hidden h-full flex flex-row gap-5 overflow-hidden">
+                                        <div class="flex flex-col gap-4 text-slate-400 dark:text-slate-500 pt-2 border-r border-slate-200/50 dark:border-slate-800/50 pr-4">
+                                            <button onclick="toggleLike()" id="btnLike" class="hover:text-pink-500 transition-colors" title="Curtir Letra"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                                            <button class="hover:text-purple-500 transition-colors" title="Adicionar à Playlist"><i data-lucide="list-music" class="w-4 h-4"></i></button>
+                                            <button class="hover:text-purple-500 transition-colors" title="Aumentar Fonte"><i data-lucide="type" class="w-4 h-4"></i></button>
+                                            <button class="hover:text-purple-500 transition-colors" title="Exibir Cifras"><i data-lucide="music-4" class="w-4 h-4"></i></button>
+                                            <button class="hover:text-purple-500 transition-colors" title="Imprimir Folha"><i data-lucide="printer" class="w-4 h-4"></i></button>
+                                            <button class="hover:text-purple-500 transition-colors" title="Editar Linha"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                            <button onclick="copyParodia()" id="btnCopy" class="hover:text-emerald-500 transition-colors" title="Copiar Letra Completa"><i data-lucide="download" class="w-4 h-4"></i></button>
+                                        </div>
+
+                                        <div class="flex-1 flex flex-col overflow-hidden text-left pl-1">
+                                            <div class="mb-4">
+                                                <h4 id="artistaMusicaHeader" class="text-xs font-bold text-amber-600 dark:text-amber-400 tracking-wide"></h4>
+                                                <h3 id="tituloParodia" class="font-bold text-2xl text-slate-900 dark:text-white mt-0.5 leading-tight"></h3>
+                                            </div>
+
+                                            <div class="bg-purple-50 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-900/60 p-2.5 rounded-xl mb-4 flex items-start gap-2 text-[11px]">
+                                                <div class="text-purple-500 mt-0.5"><i data-lucide="message-circle-code" class="w-4 h-4"></i></div>
+                                                <div>
+                                                    <span class="text-[9px] font-black text-purple-600 dark:text-purple-400 uppercase tracking-widest block">Justin Voiceover:</span>
+                                                    <p id="justinIntro" class="italic text-slate-600 dark:text-slate-300 font-medium"></p>
+                                                </div>
+                                            </div>
+
+                                            <div id="letraParodia" class="flex-1 overflow-y-auto custom-scroll text-slate-700 dark:text-slate-300 font-medium text-[15px] space-y-6 pb-6 tracking-wide leading-relaxed">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="justinAngryAlert" class="hidden absolute top-4 left-4 right-4 bg-rose-500 text-white p-3 rounded-xl shadow-lg flex items-center gap-3 border border-rose-400 animate-bounce text-xs z-30 font-bold">
+                                        <div class="bg-white/20 p-1.5 rounded-lg"><i data-lucide="alert-octagon" class="w-5 h-5 animate-pulse"></i></div>
+                                        <div>
+                                            <span class="text-[10px] font-black uppercase tracking-wider block opacity-75">Justin Bieber diz furioso:</span>
+                                            <p id="angryMessageText">HEY! Você esqueceu de preencher as tracks!</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="win-gallery" class="glass-window hidden absolute top-12 left-12 w-[340px] h-[390px] rounded-2xl z-20 flex flex-col text-slate-800 dark:text-slate-100 shadow-xl overflow-hidden border border-white">
+                        <div class="h-10 bg-white/60 dark:bg-slate-900/60 border-b border-slate-200/60 dark:border-slate-800/60 px-4 flex items-center justify-between cursor-move text-xs font-bold">
+                            <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400"><i data-lucide="camera" class="w-4 h-4"></i> Bieber Gallery</div>
+                            <button onclick="closeWindow('win-gallery')" class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-rose-500 hover:text-white flex items-center justify-center text-[10px] font-bold transition">✕</button>
+                        </div>
+                        
+                        <div class="p-4 flex-1 flex flex-col items-center justify-center bg-white/40 dark:bg-slate-900/20 relative group">
+                            <div class="w-full aspect-square bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-300/40 relative shadow-sm flex items-center justify-center">
+                                <img id="galleryImage" src="imagens/foto1.jpg" alt="Bieber Display" class="w-full h-full object-cover transition-all duration-300" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400';">
+                            </div>
+
+                            <div class="w-full flex items-center justify-between mt-3 px-1">
+                                <button onclick="changePhoto(-1)" class="w-8 h-8 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-purple-600 hover:text-white transition active:scale-90 shadow-sm">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                
+                                <span id="galleryCounter" class="font-mono-os text-xs text-slate-500 dark:text-slate-400 font-bold tracking-wider bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full">1 / 7</span>
+                                
+                                <button onclick="changePhoto(1)" class="w-8 h-8 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-purple-600 hover:text-white transition active:scale-90 shadow-sm">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="win-player" class="glass-window hidden absolute top-10 right-10 w-[290px] h-[395px] rounded-2xl z-20 flex flex-col text-slate-800 dark:text-slate-100 shadow-xl overflow-hidden border border-white">
+                        <div class="h-10 bg-white/60 dark:bg-slate-900/60 border-b border-slate-200/60 dark:border-slate-800/60 px-4 flex items-center justify-between cursor-move text-xs font-bold">
+                            <div class="flex items-center gap-2 text-pink-600 dark:text-pink-400"><i data-lucide="disc" class="w-4 h-4"></i> BieberPlayer Pro</div>
+                            <button onclick="closeWindow('win-player')" class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-rose-500 hover:text-white flex items-center justify-center text-[10px] font-bold transition">✕</button>
+                        </div>
+                        
+                        <audio id="audioEngine" preload="auto"></audio>
+
+                        <div class="p-4 flex flex-col items-center justify-between flex-1 bg-white/30 dark:bg-slate-900/20">
+                            <div id="playerDisc" class="relative w-24 h-24 bg-gradient-to-r from-purple-400 via-pink-400 to-teal-400 rounded-full flex items-center justify-center border-4 border-white dark:border-slate-800 shadow-lg">
+                                <div class="w-9 h-9 bg-slate-100 dark:bg-slate-900 rounded-full border-2 border-white dark:border-slate-800 flex items-center justify-center shadow-inner">
+                                    <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <h4 id="currentTrackTitle" class="font-pop text-xs text-purple-900 dark:text-purple-400">Carregando...</h4>
+                                <p id="currentTrackArtist" class="text-[9px] text-slate-500 font-bold uppercase tracking-wider mt-0.5">Justin Bieber</p>
+                            </div>
+                            
+                            <div id="playlistContainer" class="w-full bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-1.5 max-h-[90px] overflow-y-auto text-[10px] space-y-1 custom-scroll font-medium">
+                            </div>
+                            
+                            <div class="flex gap-6 items-center text-slate-600 dark:text-slate-400">
+                                <button onclick="prevTrack()" class="hover:text-purple-600 transition active:scale-90"><i data-lucide="skip-back" class="w-4 h-4"></i></button>
+                                <button onclick="togglePlay()" id="btnPlayPause" class="w-9 h-9 bg-purple-600 hover:bg-purple-500 text-white rounded-full flex items-center justify-center shadow-md active:scale-95 transition-all">
+                                    <i data-lucide="play" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="nextTrack()" class="hover:text-purple-600 transition active:scale-90"><i data-lucide="skip-forward" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="win-fx" class="glass-window hidden absolute top-32 left-24 w-[280px] h-[310px] rounded-2xl z-20 flex flex-col text-slate-800 dark:text-slate-100 shadow-xl overflow-hidden border border-white">
+                        <div class="h-10 bg-white/60 dark:bg-slate-900/60 border-b border-slate-200/60 dark:border-slate-800/60 px-4 flex items-center justify-between cursor-move text-xs font-bold">
+                            <div class="flex items-center gap-2 text-teal-600 dark:text-teal-400"><i data-lucide="audio-lines" class="w-4 h-4"></i> Sound & Voice FX</div>
+                            <button onclick="closeWindow('win-fx')" class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-rose-500 hover:text-white flex items-center justify-center text-[10px] font-bold transition">✕</button>
+                        </div>
+                        
+                        <div class="p-3 bg-white/50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 space-y-2 text-[10px] font-bold">
+                            <span class="text-purple-600 dark:text-purple-400 uppercase tracking-wider block">Configurações de Voz (Justin)</span>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 text-slate-500">Tom (Pitch):</span>
+                                <input type="range" id="voicePitch" min="0.5" max="2" step="0.1" value="1.7" class="flex-1 accent-purple-600">
+                                <span id="pitchVal" class="w-6 text-right font-mono-os">1.7</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 text-slate-500">Velocidade:</span>
+                                <input type="range" id="voiceRate" min="0.5" max="2" step="0.1" value="1.4" class="flex-1 accent-purple-600">
+                                <span id="rateVal" class="w-6 text-right font-mono-os">1.4</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 grid grid-cols-2 gap-2 bg-white/30 dark:bg-slate-900/20 flex-1 text-center font-bold text-xs">
+                            <button onclick="playFX('✨ CLAP CLAP! 🔥')" class="bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600 transition active:scale-95 shadow-sm flex flex-col items-center justify-center py-2 gap-1 text-[11px]">
+                                <i data-lucide="hand" class="w-4 h-4 text-teal-500"></i> Aplausos
+                            </button>
+                            <button onclick="playFX('💥 AIRHORN!! TRRRAAA 🎉')" class="bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600 transition active:scale-95 shadow-sm flex flex-col items-center justify-center py-2 gap-1 text-[11px]">
+                                <i data-lucide="megaphone" class="w-4 h-4 text-pink-500"></i> Airhorn
+                            </button>
+                            <button onclick="playFX('🎶 AUTO-TUNED VIBE BABY! 🎤')" class="bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600 transition active:scale-95 shadow-sm flex flex-col items-center justify-center py-2 gap-1 text-[11px]">
+                                <i data-lucide="cpu" class="w-4 h-4 text-purple-500"></i> Autotune FX
+                            </button>
+                            <button onclick="playFX('🎸 EPIC SOLOOO! ⚡')" class="bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-teal-50 dark:hover:bg-slate-700 hover:text-teal-600 transition active:scale-95 shadow-sm flex flex-col items-center justify-center py-2 gap-1 text-[11px]">
+                                <i data-lucide="guitar" class="w-4 h-4 text-amber-500"></i> Guitar Riff
+                            </button>
+                        </div>
+                        <div id="fxStatus" class="h-8 bg-slate-900 text-teal-400 font-mono-os text-[9px] flex items-center justify-center tracking-wider px-2">FX_ENGINE: READY</div>
+                    </div>
+
+                </div>
+
+                <footer class="h-12 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-30 px-4 flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-3">
+                        <button class="font-pop px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[11px] tracking-wider shadow-md active:scale-95 transition-all">BieberOS 🤍</button>
+                        
+                        <button onclick="toggleDarkMode()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-purple-600 transition" title="Alternar Tema Estúdio">
+                            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                        </button>
+
+                        <div class="w-[1px] h-4 bg-slate-300 dark:bg-slate-700"></div>
+                        <div class="hidden md:flex items-center gap-2 text-slate-500 dark:text-slate-400 font-medium">
+                            <span class="text-[10px] uppercase font-bold tracking-wider">Último Hit:</span>
+                            <span id="recentTrackName" class="italic bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md text-purple-700 dark:text-purple-400 font-semibold">Nenhum gravado</span>
+                        </div>
+                    </div>
+                    <div class="text-right text-slate-600 dark:text-slate-400 font-medium font-mono-os tracking-wider">
+                        <div id="os-time" class="text-xs font-bold text-purple-600 dark:text-purple-400">12:00</div>
+                        <div class="text-[9px] opacity-60">26/05/2026</div>
+                    </div>
+                </footer>
+
+            </div> 
+
+            <div class="w-full flex items-center justify-between mt-3.5 px-3 text-slate-500 dark:text-slate-400 font-bold text-[10px] tracking-widest">
+                <div class="flex items-center gap-2 font-black"><i data-lucide="monitor" class="w-4 h-4"></i> CINEMATIC STUDIO GLASS DISPLAY — 2026 PRO</div>
+                <div class="flex items-center gap-4">
+                    <div class="flex gap-1.5">
+                        <button class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full border border-slate-300 dark:border-slate-600 shadow-sm"></button>
+                        <button class="w-4 h-4 bg-slate-200 dark:bg-slate-700 rounded-full border border-slate-300 dark:border-slate-600 shadow-sm"></button>
+                    </div>
+                    <div class="flex items-center gap-2 border-l border-slate-300 dark:border-slate-600 pl-4">
+                        <button onclick="togglePower()" class="w-8 h-4.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 border border-slate-400/60 dark:border-slate-600 rounded-md text-[8px] flex items-center justify-center font-bold active:scale-95 transition">I/O</button>
+                        <div id="powerLed" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div> 
+        <div class="w-40 h-10 bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 dark:from-slate-700 dark:via-slate-800 dark:to-slate-900 rounded-b-xl shadow-md z-0"></div>
+        <div class="w-60 h-3 bg-gradient-to-r from-slate-300 via-slate-400 to-slate-300 dark:from-slate-600 dark:via-slate-700 dark:to-slate-600 rounded-full shadow-xl -mt-1 z-0"></div>
+
+    </main>
+
+    <footer class="text-slate-400/60 text-[10px] mt-8 text-center tracking-widest font-mono font-bold uppercase">
+        Designed by Maya Alves 💗 &copy; 2026 Vercel Network Cloud
+    </footer>
+
+    <script>
+        const API_URL = "https://api-gerador-de-parodias.vercel.app/generate";
+        let currentParodiaRawText = "";
+
+        const pitchInput = document.getElementById('voicePitch');
+        const rateInput = document.getElementById('voiceRate');
+        const pitchVal = document.getElementById('pitchVal');
+        const rateVal = document.getElementById('rateVal');
+
+        pitchInput.addEventListener('input', () => pitchVal.innerText = pitchInput.value);
+        rateInput.addEventListener('input', () => rateVal.innerText = rateInput.value);
+
+        // ==========================================
+        // 1. ESTRUTURA DA GALERIA (FOTOS LOCAIS)
+        // ==========================================
+        let currentPhotoIndex = 0;
+        const listaFotos = [
+            "imagens/download (5).jfif", 
+            "imagens/download (6).jfif", 
+            "imagens/download (7).jfif",
+            "imagens/download (8).jfif",
+            "imagens/download (9).jfif",
+            "imagens/download (10).jfif",
+            "imagens/download (11).jfif"
+        ];
+
+        function changePhoto(direction) {
+            currentPhotoIndex += direction;
+            if (currentPhotoIndex < 0) currentPhotoIndex = listaFotos.length - 1;
+            if (currentPhotoIndex >= listaFotos.length) currentPhotoIndex = 0;
+            
+            const imgTarget = document.getElementById('galleryImage');
+            imgTarget.src = listaFotos[currentPhotoIndex];
+            document.getElementById('galleryCounter').innerText = `${currentPhotoIndex + 1} / ${listaFotos.length}`;
+        }
+
+        // ==========================================
+        // 2. PLAYLIST DE MÚSICAS (ÁUDIOS LOCAIS)
+        // ==========================================
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        const audioElement = document.getElementById('audioEngine');
+
+        const listaTracks = [
+            {
+                titulo: "Baby",
+                artista: "Justin Bieber",
+                url: "audios/baby.mp3" 
+            },
+            {
+                titulo: "One Time",
+                artista: "Justin Bieber",
+                url: "audios/onetime.mp3" 
+            },
+            {
+                titulo: "Sorry",
+                artista: "Justin Bieber",
+                url: "audios/sorry.mp3" 
+            }
+        ];
+
+        function renderPlaylist() {
+            const container = document.getElementById('playlistContainer');
+            container.innerHTML = '';
+            listaTracks.forEach((track, index) => {
+                const isCurrent = index === currentTrackIndex;
+                const trackRow = document.createElement('div');
+                trackRow.className = `p-2 rounded-lg flex justify-between cursor-pointer items-center transition-all ${
+                    isCurrent 
+                        ? 'bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-400 font-bold' 
+                        : 'hover:bg-slate-100 dark:hover:bg-slate-700/50 text-slate-700 dark:text-slate-300'
+                }`;
+                trackRow.onclick = () => selectTrack(index);
+                trackRow.innerHTML = `
+                    <span>0${index + 1}. ${track.titulo}</span>
+                    <span class="font-mono-os text-[9px] opacity-75">${isCurrent && isPlaying ? 'TOCANDO' : 'PRONTO'}</span>
+                `;
+                container.appendChild(trackRow);
+            });
+        }
+
+        function loadTrack(index) {
+            currentTrackIndex = index;
+            const track = listaTracks[currentTrackIndex];
+            document.getElementById('currentTrackTitle').innerText = track.titulo;
+            document.getElementById('currentTrackArtist').innerText = track.artista;
+            audioElement.src = track.url;
+            renderPlaylist();
+        }
+
+        function selectTrack(index) {
+            loadTrack(index);
+            if (isPlaying) {
+                audioElement.play().catch(e => console.log("Ficheiro local ainda não carregado."));
+            }
+        }
+
+        function togglePlay() {
+            const btn = document.getElementById('btnPlayPause');
+            const disc = document.getElementById('playerDisc');
+            
+            if (isPlaying) {
+                audioElement.pause();
+                isPlaying = false;
+                btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i>`;
+                disc.classList.remove('animate-[spin_15s_linear_infinite]');
+            } else {
+                audioElement.play().catch(() => {
+                    console.log("A reproduzir áudio local (certifica-te de que o ficheiro está na pasta audios/).");
+                });
+                isPlaying = true;
+                btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i>`;
+                disc.classList.add('animate-[spin_15s_linear_infinite]');
+            }
+            lucide.createIcons();
+            renderPlaylist();
+        }
+
+        function nextTrack() {
+            let nextIndex = currentTrackIndex + 1;
+            if (nextIndex >= listaTracks.length) nextIndex = 0;
+            selectTrack(nextIndex);
+        }
+
+        function prevTrack() {
+            let prevIndex = currentTrackIndex - 1;
+            if (prevIndex < 0) prevIndex = listaTracks.length - 1;
+            selectTrack(prevIndex);
+        }
+
+        // MOTOR DE VOZ DO JUSTIN
+        function justinSpeak(text, isAngry = false) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); 
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR'; 
+                utterance.pitch = isAngry ? 2.0 : parseFloat(pitchInput.value); 
+                utterance.rate = isAngry ? 1.7 : parseFloat(voiceRate.value);   
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        const frasesDoJustin = {
+            tema: [
+                "Cara, esse tema vai quebrar a internet, juro!",
+                "Qual vai ser a zoeira de hoje? Manda bala!",
+                "Curti a ideia! Meus fãs vão pirar com essa letra.",
+                "Isso é tão Y2K, curti demais o conceito do tema."
+            ],
+            musica: [
+                "Curto muito essa faixa! Clássico é clássico.",
+                "Essa batida é quente! Minha equipe vai curtir.",
+                "Essa tem que ter um falsete maneiro na intro, hein?",
+                "Eita, essa música aí marcou época!"
+            ],
+            cantor: [
+                "Bela escolha de artista! Esse cara manda muito.",
+                "Sei quem é! But look, a minha versão vai ficar bem melhor.",
+                "Respeito máximo por esse som, bora reescrever com estilo.",
+                "Boa! Mas você sabe que meu feat ia ficar incrível nessa né?"
+            ]
+        };
+
+        const frasesIrritadas = [
+            "Come on, man! Escreve alguma coisa no input ou o show tá cancelado!",
+            "OMG! Empty fields?! Eu sou uma estrela pop, não adivinho pensamentos!",
+            "Ei, preenche essa track aí! My time is money, let's go, let's go!",
+            "Bro, tá de brincadeira? Sem tema não tem paródia! Colabora aí!",
+            "Really?! Esqueceu de digitar? Desse jeito a gente não ganha o Grammy!"
+        ];
+
+        function speakField(fieldType) {
+            const listaDeFrases = frasesDoJustin[fieldType];
+            const fraseAleatoria = listaDeFrases[Math.floor(Math.random() * listaDeFrases.length)];
+            justinSpeak(fraseAleatoria, false);
+        }
+
+        function openWindow(id) {
+            const win = document.getElementById(id);
+            win.classList.remove('hidden');
+            document.querySelectorAll('.glass-window').forEach(w => w.style.zIndex = "20");
+            win.style.zIndex = "25";
+        }
+
+        function closeWindow(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function playFX(message) {
+            const status = document.getElementById('fxStatus');
+            status.innerText = message;
+            status.className = "h-8 bg-slate-900 text-amber-400 font-mono-os text-[9px] flex items-center justify-center tracking-wider px-2 animate-pulse";
+            justinSpeak(message.split("!")[0]); 
+            setTimeout(() => {
+                status.className = "h-8 bg-slate-900 text-teal-400 font-mono-os text-[9px] flex items-center justify-center tracking-wider px-2";
+                status.innerText = "FX_ENGINE: READY";
+            }, 2500);
+        }
+
+        function copyParodia() {
+            if (!currentParodiaRawText) return;
+            navigator.clipboard.writeText(currentParodiaRawText);
+            alert("Letra copiada com sucesso!");
+        }
+
+        function toggleLike() {
+            document.getElementById('btnLike').classList.toggle('text-pink-500');
+        }
+
+        // Dark Mode global
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        let isPowerOn = true;
+        function togglePower() {
+            const screen = document.getElementById('pcScreen');
+            const led = document.getElementById('powerLed');
+            isPowerOn = !isPowerOn;
+            if(isPowerOn) {
+                screen.style.opacity = "1";
+                screen.style.filter = "brightness(1) contrast(1)";
+                led.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
+            } else {
+                screen.style.opacity = "0";
+                screen.style.filter = "brightness(0) contrast(0)";
+                led.className = "w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]";
+                window.speechSynthesis.cancel();
+                if(isPlaying) togglePlay();
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('os-time').innerText = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        document.getElementById('parodiaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const placeholder = document.getElementById('genPlaceholder');
+            const loader = document.getElementById('genLoader');
+            const resultDiv = document.getElementById('genResult');
+            const btn = document.getElementById('btnGerar');
+
+            const tema_abordado = document.getElementById('tema_abordado').value.trim();
+            const titulo_musica = document.getElementById('titulo_musica').value.trim();
+            const cantor_musica = document.getElementById('cantor_musica').value.trim();
+            const modo = document.querySelector('input[name="modo"]:checked').value;
+
+            if (!tema_abordado || !titulo_musica || !cantor_musica) {
+                const monitor = document.getElementById('monitorContainer');
+                const led = document.getElementById('powerLed');
+                const angryAlert = document.getElementById('justinAngryAlert');
+                const angryMsg = document.getElementById('angryMessageText');
+
+                const falaBrava = frasesIrritadas[Math.floor(Math.random() * frasesIrritadas.length)];
+                angryMsg.innerText = falaBrava;
+
+                monitor.classList.add('angry-shake');
+                led.className = "w-2 h-2 rounded-full bg-rose-600 shadow-[0_0_12px_#ef4444]";
+                angryAlert.classList.remove('hidden');
+
+                justinSpeak(falaBrava, true);
+
+                setTimeout(() => {
+                    monitor.classList.remove('angry-shake');
+                    if (isPowerOn) led.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
+                    angryAlert.classList.add('hidden');
+                }, 3500);
+
+                return;
+            }
+
+            placeholder.classList.add('hidden');
+            resultDiv.classList.add('hidden');
+            loader.classList.remove('hidden');
+            btn.disabled = true;
+            btn.innerText = "SINTETIZANDO...";
+
+            justinSpeak("Sintonizando frequências na Vercel! Aguarde a mixagem final.");
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tema_abordado, modo, titulo_musica, cantor_musica })
+                });
+                
+                const data = await response.json();
+
+                if (response.ok && data.status === "success") {
+                    const dados = data.dados_parodia;
+
+                    document.getElementById('justinIntro').innerText = `"${dados.introducao}"`;
+                    document.getElementById('artistaMusicaHeader').innerText = `${cantor_musica.toUpperCase()} - ${titulo_musica.toUpperCase()}`;
+                    document.getElementById('tituloParodia').innerText = dados.titulo_da_parodia;
+
+                    const letraDiv = document.getElementById('letraParodia');
+                    letraDiv.innerHTML = ''; 
+
+                    let textAcumulado = "";
+                    dados.letra.forEach(estrofe => {
+                        const pEstrofe = document.createElement('p');
+                        pEstrofe.className = "mb-6 whitespace-pre-line text-slate-800 dark:text-slate-200 font-medium tracking-wide";
+                        pEstrofe.innerHTML = estrofe;
+                        letraDiv.appendChild(pEstrofe);
+                        textAcumulado += `${estrofe}\n\n`;
+                    });
+
+                    currentParodiaRawText = textAcumulado;
+                    document.getElementById('recentTrackName').innerText = dados.titulo_da_parodia;
+
+                    loader.classList.add('hidden');
+                    resultDiv.classList.remove('hidden');
+
+                    justinSpeak(dados.introducao, false);
+
+                } else {
+                    alert(`Erro: ${data.message}`);
+                    resetStudio();
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Falha de conexão com os servidores.");
+                resetStudio();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="cloud-lightning" class="w-4 h-4"></i> INJETAR EM NUVEM`;
+                lucide.createIcons();
+            }
+        });
+
+        function resetStudio() {
+            document.getElementById('genLoader').classList.add('hidden');
+            document.getElementById('genPlaceholder').classList.remove('hidden');
+        }
+
+        // Motor Drag & Drop de Janelas
+        document.querySelectorAll('.glass-window').forEach(windowEl => {
+            const header = windowEl.querySelector('.cursor-move');
+            if(!header) return;
+            header.onmousedown = function(e) {
+                document.querySelectorAll('.glass-window').forEach(w => w.style.zIndex = "20");
+                windowEl.style.zIndex = "25";
+                let shiftX = e.clientX - windowEl.getBoundingClientRect().left;
+                let shiftY = e.clientY - windowEl.getBoundingClientRect().top;
+                function moveAt(clientX, clientY) {
+                    let parentRect = document.getElementById('pcScreen').getBoundingClientRect();
+                    let newLeft = clientX - parentRect.left - shiftX;
+                    let newTop = clientY - parentRect.top - shiftY;
+                    windowEl.style.left = newLeft + 'px';
+                    windowEl.style.top = newTop + 'px';
+                }
+                function onMouseMove(e) { moveAt(e.clientX, e.clientY); }
+                document.addEventListener('mousemove', onMouseMove);
+                document.onmouseup = function() {
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.onmouseup = null;
+                };
+            };
+            header.ondragstart = function() { return false; };
+        });
+
+        loadTrack(0);
+        openWindow('win-generator');
+        lucide.createIcons();
+    </script>
+</body>
+</html>
